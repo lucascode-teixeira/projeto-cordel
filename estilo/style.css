@@ -1,53 +1,60 @@
 @charset "UTF-8";
 
-@import url('https://fonts.googleapis.com/css2?family=Passion+One:wght@400;700;900&display=swap');
-
-@import url('https://fonts.googleapis.com/css2?family=Passion+One:wght@400;700;900&family=Sriracha&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Passion+One:wght@400;700&family=Sriracha&display=swap');
 
 :root {
     --font1: Verdana, Geneva, Tahoma, sans-serif;
     --font2: 'Passion One', cursive;
     --font3: 'Sriracha', cursive;
+    --ink: #17130f;
+    --paper: #fffdf7;
+    --accent: #d4b483;
 }
 
 * {
     margin: 0;
     padding: 0;
-    font-size: 1em;
+    box-sizing: border-box;
 }
 
 html,
 body {
     min-height: 100vh;
-    background-color: darkgray;
+    background-color: #d8d4ca;
     font-family: var(--font1);
 }
 
 header {
-    background-color: black;
-    color: white;
+    background:
+        radial-gradient(circle at 50% 0, rgb(255 255 255 / 8%), transparent 42rem),
+        var(--ink);
+    color: #fff;
     text-align: center;
+    border-bottom: 4px solid var(--accent);
 }
 
 header>h1 {
-    padding-top: 50px;
-    /*
-        text-transform: uppercase
-    */
+    padding: 44px 20px 8px;
     font-variant: small-caps;
     font-family: var(--font2);
-    font-size: 10vw;
+    font-size: clamp(3.25rem, 9vw, 7.25rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
 }
 
 header>p {
-    padding-bottom: 50px;
+    padding: 18px 20px 42px;
+    color: rgb(255 255 255 / 78%);
+    font-size: clamp(0.9rem, 2vw, 1.05rem);
 }
 
 header a,
 footer a {
-    color: white;
+    color: #fff;
     text-decoration: none;
-    font-weight: bolder;
+    font-weight: 700;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
 }
 
 header a:hover,
@@ -56,50 +63,103 @@ footer a:hover {
 }
 
 section {
-    padding-top: 10vh;
-    padding-bottom: 10vh;
-    line-height: 2em;
-    padding-left: 30px;
+    padding: clamp(64px, 11vh, 112px) clamp(24px, 7vw, 96px);
     font-family: var(--font3);
-    font-size: 3.5vw;
+    font-size: clamp(1.55rem, 3.4vw, 2.75rem);
+    line-height: 1.65;
 }
 
 section p {
-    padding-bottom: 2em;
+    width: min(100%, 760px);
+}
+
+section p+p {
+    margin-top: 1.6em;
 }
 
 section.normal {
-    background-color: white;
-    color: black;
+    background:
+        linear-gradient(90deg, rgb(212 180 131 / 8%) 1px, transparent 1px),
+        var(--paper);
+    background-size: 32px 32px;
+    color: var(--ink);
 }
 
 section.imagem {
-    background-color: rgb(51, 51, 51);
-    color: white;
-    box-shadow: inset 6px 6px 13px 0px rgb(0, 0, 0, 0.473);
+    min-height: 62vh;
+    display: flex;
+    align-items: center;
+    background-color: #333;
+    color: #fff;
+    box-shadow: inset 0 12px 24px rgb(0 0 0 / 18%);
     background-size: cover;
     background-attachment: fixed;
 }
 
 section.imagem>p {
-    display: inline-block;
-    padding: 5px;
-    background-color: rgb(0, 0, 0, 0.514);
-    text-shadow: 1px 1px 0px black;
+    width: auto;
+    max-width: 760px;
+    padding: 0.28em 0.48em 0.38em;
+    background-color: rgb(10 10 10 / 68%);
+    border-left: 4px solid var(--accent);
+    text-shadow: 1px 1px 2px #000;
+    backdrop-filter: blur(2px);
 }
 
 section#img01 {
-    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../imagens/background001.jpg');
+    background-image: linear-gradient(180deg, rgb(0 0 0 / 20%), rgb(0 0 0 / 58%)), url('../imagens/background001.jpg');
     background-position: right center;
 }
 
 section#img02 {
-    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../imagens/background002.jpg');
+    background-image: linear-gradient(180deg, rgb(0 0 0 / 20%), rgb(0 0 0 / 58%)), url('../imagens/background002.jpg');
 }
 
 footer {
-    background-color: black;
-    color: white;
+    background-color: var(--ink);
+    color: #fff;
     text-align: center;
-    padding: 15px;
+    padding: 18px 20px;
+    font-size: 0.9rem;
+    border-top: 1px solid rgb(255 255 255 / 12%);
+}
+
+@media (max-width: 700px) {
+    header>h1 {
+        padding-top: 36px;
+        font-size: clamp(3rem, 18vw, 5rem);
+    }
+
+    header>p {
+        padding-bottom: 34px;
+    }
+
+    section {
+        padding: 58px 24px;
+        font-size: clamp(1.35rem, 6.5vw, 1.75rem);
+        line-height: 1.75;
+    }
+
+    section.imagem {
+        min-height: 70vh;
+        background-attachment: scroll;
+        background-position: center;
+    }
+
+    section.imagem>p {
+        width: 100%;
+        padding: 0.24em 0.38em 0.32em;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    header a,
+    footer a {
+        transition: color 160ms ease, opacity 160ms ease;
+    }
+
+    header a:hover,
+    footer a:hover {
+        color: var(--accent);
+    }
 }
