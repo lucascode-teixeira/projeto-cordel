@@ -142,7 +142,6 @@ footer {
 
     section.imagem {
         min-height: 70vh;
-        background-attachment: scroll;
         background-position: center;
     }
 
